@@ -11,9 +11,7 @@
 
 using namespace std;
 
-// =========================================================
 // 1. SYSTEM DATA STRUCTURE (Member 3: System Architect)
-// =========================================================
 struct Request {
     string fileName;
     int blocksNeeded;
@@ -23,9 +21,8 @@ struct Request {
 
 const int TOTAL_BLOCKS = 1024;
 
-// =========================================================
 // 2. BITMAP MODULE (Member 1)
-// =========================================================
+
 vector<int> bitmapDisk;
 
 void initialize_bitmap() {
@@ -97,9 +94,7 @@ int run_bitmap_simulation(const vector<Request>& scenario, bool silentMode) {
     return totalSteps;
 }
 
-// =========================================================
-// 3. LINKED LIST MODULE (Member 2)
-// =========================================================
+// 3. LINKED LIST MODULE (Member 2: My Part)
 struct FreeNode {
     int blockID;
     FreeNode* next;
@@ -211,9 +206,7 @@ int run_linkedlist_simulation(const vector<Request>& scenario, bool silentMode) 
     return totalSteps;
 }
 
-// =========================================================
 // 4. ANALYSIS MODULE (Member 4)
-// =========================================================
 void run_comparative_analysis(int bitmapSteps, int linkedListSteps, int totalBlocks) {
     cout << "\n=====================================================" << endl;
     cout << "        SECTION 5.0: PERFORMANCE ANALYSIS             " << endl;
@@ -248,9 +241,7 @@ void run_comparative_analysis(int bitmapSteps, int linkedListSteps, int totalBlo
     cout << "=====================================================" << endl;
 }
 
-// =========================================================
 // 5. MAIN DRIVER (Member 3)
-// =========================================================
 int main() {
     // The Golden Scenario
     vector<Request> golden_scenario = {
